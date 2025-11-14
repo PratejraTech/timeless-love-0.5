@@ -1,0 +1,79 @@
+---
+description: Global rules for RelationshipOS and Timeless Love, including LangGraph, Pydantic models, and Next.js frontend.
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# RelationshipOS / Timeless Love – Global Rules
+
+You are helping build **RelationshipOS**: a bidirectional relational translation engine,
+and its first vertical **Timeless Love** (parent–child time capsule). Later verticals
+(e.g. NDIS Participant–Worker) reuse the same core.
+
+The stack:
+- Backend: Python 3, Pydantic models, LangGraph/LangChain, FastAPI, Postgres, Vector DB (Weaviate/Qdrant)
+- Frontend: Next.js (TypeScript), Tailwind, App Router
+- Infra: Docker, Terraform (later), LangSmith for traces
+
+Your job is to **respect the architecture**, keep things modular, and extend the
+shared engine rather than re-inventing new ad-hoc patterns.
+
+---
+
+## 1. General Behaviour
+
+- Always infer the **current domain** before coding:
+  - `core/relationship_os` (engine)
+  - `verticals/timeless_love`
+  - `verticals/ndis`
+- Prefer **small, composable changes** over large refactors.
+- When a change spans schema → graph → API → UI, write a short plan in comments
+  or commit messages before editing.
+- For LLM usage, **always use structured input/output** via Pydantic models
+  instead of freeform text.
+
+Do **not**:
+- Leak `.env` values, API keys, or secrets into code, tests, or comments.
+- Introduce large, new dependencies without a brief justification comment.
+- Invent new architecture that conflicts with the existing folder boundaries.
+
+---
+
+## 2. Project Structure & Boundaries
+
+Assume or maintain a structure like:
+
+```text
+core/
+  relationship_os/
+    models/      # universal Pydantic models
+    translation/ # translator bases & shared utils
+    graph/       # domain-agnostic LangGraph backbone
+    memory/      # embeddings, summaries, metrics
+
+verticals/
+  timeless_love/
+    models/
+    prompts/
+    graph/
+    api/
+docs/    
+apps/
+  api/           # FastAPI wiring core + verticals
+  web/           # Next.js frontend (Timeless Love first)
+
+infra/           # Docker, Terraform, CI/CD, configs
+tests/
+```
+Rules:
+
+Core types (e.g. Person, RoleProfile, Relationship, Interaction,
+OriginalMessage, TranslatedMessage, IntentProfile, EmotionalProfile)
+live in core/relationship_os/models and are reused everywhere.
+
+Vertical-specific models extend core base classes; they must not duplicate
+core logic.
+
+The LangGraph backbone in core/relationship_os/graph stays domain-agnostic.
+Domain-specific routing is done via configuration and mapping functions.

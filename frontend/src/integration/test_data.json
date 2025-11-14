@@ -1,0 +1,697 @@
+{
+  "test_suite": "Timeless Love Backend Integration",
+  "version": "1.0",
+  "date": "2024-11-13",
+  "base_url": "https://your-project.supabase.co/functions/v1/make-server-b79fc48d",
+  
+  "test_auth_tokens": {
+    "child_user": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.child_token_here",
+    "parent_user": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.parent_token_here",
+    "admin_user": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.admin_token_here",
+    "invalid_token": "invalid_token_xyz"
+  },
+  
+  "test_ids": {
+    "relationships": {
+      "parent_child": "rel-abc123-parent-child",
+      "teacher_student": "rel-def456-teacher-student",
+      "invalid": "rel-invalid-format"
+    },
+    "role_profiles": {
+      "parent_current": "role-parent-current-123",
+      "child_current": "role-child-current-789",
+      "child_future": "role-child-future-456",
+      "teacher_current": "role-teacher-current-321",
+      "student_current": "role-student-current-654"
+    },
+    "media": {
+      "baby_photo": "media-baby-photo-001",
+      "hospital_bracelet": "media-hospital-bracelet-002",
+      "first_day_photo": "media-first-day-photo-001",
+      "classroom_video": "media-classroom-video-002",
+      "backpack_closeup": "media-backpack-closeup-003"
+    }
+  },
+  
+  "post_interactions_tests": [
+    {
+      "test_id": "test_01_letter_to_future_self",
+      "description": "Child writes letter to future self",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{child_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-future-456",
+          "body_text": "Dear future me, I hope you remember this day! I finally learned to ride my bike without training wheels. I was so scared at first, but Mom and Dad cheered me on. I fell down three times but I kept trying. On my fourth try, I rode all the way down the driveway! I felt like I was flying. I hope you still remember how proud I felt. Don't ever give up on your dreams!",
+          "metadata": {
+            "event_type": "letter_to_future_self",
+            "topic_tags": ["achievement", "memory", "milestone"],
+            "must_preserve_points": [
+              "learned to ride bike",
+              "fell down three times",
+              "felt like flying"
+            ]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    },
+    {
+      "test_id": "test_02_parent_memory",
+      "description": "Parent shares birth memory with child",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-current-789",
+          "body_text": "I remember the day you were born like it was yesterday. It was 3:47 AM on a rainy Tuesday morning. You came into this world with such determination - you didn't cry right away, you just looked around with these wide, curious eyes as if you were trying to understand everything at once. Your tiny hand wrapped around my finger and I knew in that moment that my life had changed forever. You were so small, only 6 pounds 8 ounces, but you had such a strong grip. I want you to always remember that from your very first moments, you showed us your strength and curiosity.",
+          "metadata": {
+            "event_type": "memory",
+            "topic_tags": ["birth", "family", "milestone", "love"],
+            "must_preserve_points": [
+              "born 3:47 AM on rainy Tuesday",
+              "6 pounds 8 ounces",
+              "curious eyes",
+              "strong grip",
+              "determination from birth"
+            ],
+            "media_ids": ["media-baby-photo-001", "media-hospital-bracelet-002"]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    },
+    {
+      "test_id": "test_03_encouragement",
+      "description": "Parent sends encouragement about school",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-current-789",
+          "body_text": "I saw how hard you studied for your math test this week. Even when the problems seemed really difficult, you didn't give up. You asked for help when you needed it, and you kept practicing until you understood. That kind of perseverance is more important than getting a perfect score. I'm so proud of you for putting in the effort and not being afraid to try. Remember, every expert was once a beginner. Keep being brave and curious!",
+          "metadata": {
+            "event_type": "encouragement",
+            "topic_tags": ["school", "support", "growth mindset"],
+            "must_preserve_points": [
+              "studied hard for math test",
+              "didn't give up when difficult",
+              "asked for help",
+              "perseverance matters more than perfection"
+            ]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    },
+    {
+      "test_id": "test_04_child_gratitude",
+      "description": "Child sends thank you message to parent",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{child_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-parent-current-123",
+          "body_text": "Thank you for making my birthday so special! The superhero party was the best day ever. I loved when you dressed up as my sidekick and we saved the city from the 'cake monster'. All my friends said it was the coolest party. But my favorite part was when we sat on the porch after everyone left and you told me stories about when you were my age. I love you so much!",
+          "metadata": {
+            "event_type": "gratitude",
+            "topic_tags": ["birthday", "family", "love"],
+            "must_preserve_points": [
+              "superhero party",
+              "parent dressed as sidekick",
+              "stories on the porch",
+              "best day ever"
+            ]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    },
+    {
+      "test_id": "test_05_milestone_with_media",
+      "description": "Parent shares first day of school memory with photos",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-current-789",
+          "body_text": "First day of kindergarten! You picked out your rainbow backpack yourself and insisted on wearing your favorite dinosaur shirt. When we got to the classroom, you were nervous at first and held my hand really tight. But then you saw the art station and your whole face lit up. You turned to me and said, 'I'm ready, Mommy!' and marched right in. I cried a little watching you be so brave. You're growing up so fast, but you'll always be my little one.",
+          "metadata": {
+            "event_type": "milestone",
+            "topic_tags": ["school", "first day", "growing up", "bravery"],
+            "must_preserve_points": [
+              "first day of kindergarten",
+              "rainbow backpack and dinosaur shirt",
+              "nervous then excited",
+              "said 'I'm ready, Mommy!'",
+              "chose art station"
+            ],
+            "media_ids": [
+              "media-first-day-photo-001",
+              "media-classroom-video-002",
+              "media-backpack-closeup-003"
+            ]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    }
+  ],
+  
+  "get_timeline_tests": [
+    {
+      "test_id": "test_06_child_views_timeline",
+      "description": "Child views timeline with mixed locked/unlocked messages",
+      "request": {
+        "method": "GET",
+        "endpoint": "/timeline",
+        "headers": {
+          "Authorization": "Bearer {{child_user_token}}"
+        },
+        "query_params": {
+          "relationship_id": "rel-abc123-parent-child",
+          "limit": 5
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "messages": [
+            {
+              "message_id": "string",
+              "content": "string",
+              "created_at": "string",
+              "from_role": "string",
+              "to_role": "string",
+              "metadata": {},
+              "unlock_status": "unlocked|locked|scheduled"
+            }
+          ],
+          "next_cursor": "string|null",
+          "has_more": "boolean"
+        }
+      }
+    },
+    {
+      "test_id": "test_07_parent_views_timeline",
+      "description": "Parent views timeline seeing sent and received messages",
+      "request": {
+        "method": "GET",
+        "endpoint": "/timeline",
+        "headers": {
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "query_params": {
+          "relationship_id": "rel-abc123-parent-child",
+          "limit": 10
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "messages": "array",
+          "next_cursor": "string|null",
+          "has_more": "boolean"
+        }
+      }
+    },
+    {
+      "test_id": "test_08_timeline_pagination",
+      "description": "Fetch second page of timeline with cursor",
+      "request": {
+        "method": "GET",
+        "endpoint": "/timeline",
+        "headers": {
+          "Authorization": "Bearer {{child_user_token}}"
+        },
+        "query_params": {
+          "relationship_id": "rel-abc123-parent-child",
+          "cursor": "cursor_page2_timestamp_2024-11-08T15:20:00Z",
+          "limit": 20
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "messages": "array",
+          "next_cursor": "string|null",
+          "has_more": "boolean"
+        }
+      }
+    }
+  ],
+  
+  "get_memories_similar_tests": [
+    {
+      "test_id": "test_09_text_search_birthday",
+      "description": "Search for birthday-related memories using text query",
+      "request": {
+        "method": "GET",
+        "endpoint": "/memories/similar",
+        "headers": {
+          "Authorization": "Bearer {{child_user_token}}"
+        },
+        "query_params": {
+          "relationship_id": "rel-abc123-parent-child",
+          "query_text": "birthday",
+          "limit": 10
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "matches": [
+            {
+              "memory_id": "string",
+              "content": "string",
+              "similarity_score": "number",
+              "created_at": "string",
+              "metadata": {}
+            }
+          ],
+          "total_count": "number"
+        }
+      }
+    },
+    {
+      "test_id": "test_10_similar_memory_search",
+      "description": "Find memories similar to a source memory",
+      "request": {
+        "method": "GET",
+        "endpoint": "/memories/similar",
+        "headers": {
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "query_params": {
+          "relationship_id": "rel-abc123-parent-child",
+          "source_memory_id": "msg-milestone-005",
+          "limit": 5
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "matches": "array",
+          "total_count": "number"
+        }
+      }
+    },
+    {
+      "test_id": "test_11_search_no_results",
+      "description": "Search for topic with no matching memories",
+      "request": {
+        "method": "GET",
+        "endpoint": "/memories/similar",
+        "headers": {
+          "Authorization": "Bearer {{child_user_token}}"
+        },
+        "query_params": {
+          "relationship_id": "rel-abc123-parent-child",
+          "query_text": "skiing",
+          "limit": 10
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "matches": [],
+          "total_count": 0
+        }
+      }
+    }
+  ],
+  
+  "error_tests": [
+    {
+      "test_id": "error_01_missing_auth",
+      "description": "Request without Authorization header",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": "Test message"
+        }
+      },
+      "expected_response": {
+        "status": 401,
+        "body": {
+          "error": "Authentication Error",
+          "code": "UNAUTHORIZED",
+          "message": "Authorization header is missing or invalid"
+        }
+      }
+    },
+    {
+      "test_id": "error_02_invalid_token",
+      "description": "Request with invalid access token",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{invalid_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": "Test message"
+        }
+      },
+      "expected_response": {
+        "status": 401,
+        "body": {
+          "error": "Authentication Error",
+          "code": "INVALID_TOKEN",
+          "message": "Invalid or expired access token"
+        }
+      }
+    },
+    {
+      "test_id": "error_03_missing_required_field",
+      "description": "Request missing to_role_profile_id",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "body_text": "Test message"
+        }
+      },
+      "expected_response": {
+        "status": 400,
+        "body": {
+          "error": "Validation Error",
+          "code": "MISSING_REQUIRED_FIELD",
+          "message": "to_role_profile_id is required"
+        }
+      }
+    },
+    {
+      "test_id": "error_04_empty_body_text",
+      "description": "Request with empty body_text",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": ""
+        }
+      },
+      "expected_response": {
+        "status": 400,
+        "body": {
+          "error": "Validation Error",
+          "code": "INVALID_BODY_TEXT",
+          "message": "body_text cannot be empty"
+        }
+      }
+    },
+    {
+      "test_id": "error_05_content_safety_failure",
+      "description": "Request with inappropriate content",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": "[Content that would fail safety checks]"
+        }
+      },
+      "expected_response": {
+        "status": 451,
+        "body": {
+          "error": "Content Safety Error",
+          "code": "CONTENT_BLOCKED",
+          "message": "Content did not pass safety checks and cannot be delivered"
+        }
+      }
+    },
+    {
+      "test_id": "error_06_access_denied",
+      "description": "Request to relationship user doesn't have access to",
+      "request": {
+        "method": "GET",
+        "endpoint": "/timeline",
+        "headers": {
+          "Authorization": "Bearer {{child_user_token}}"
+        },
+        "query_params": {
+          "relationship_id": "rel-xyz999-other-family"
+        }
+      },
+      "expected_response": {
+        "status": 403,
+        "body": {
+          "error": "Authorization Error",
+          "code": "ACCESS_DENIED",
+          "message": "User does not have access to this relationship"
+        }
+      }
+    }
+  ],
+  
+  "edge_case_tests": [
+    {
+      "test_id": "edge_01_max_length_message",
+      "description": "Message with 10,000 characters",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": "[10,000 character string here]",
+          "metadata": {
+            "event_type": "reflection",
+            "topic_tags": ["long-form", "detailed"]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    },
+    {
+      "test_id": "edge_02_special_characters",
+      "description": "Message with emojis, symbols, and special characters",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": "I love you so much! ❤️😊 You're my 🌟 star! Remember: \"Always be yourself\" & don't worry about what others think. Math: 2+2=4, temperature: 98.6°F, today's date: 11/13/2024.",
+          "metadata": {
+            "event_type": "encouragement",
+            "topic_tags": ["love", "support"]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    },
+    {
+      "test_id": "edge_03_with_urls",
+      "description": "Message containing URLs",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": "I found this great article about space: https://example.com/space. Check out the camp registration: https://camp.example.com/register?kid=12345",
+          "metadata": {
+            "event_type": "memory",
+            "topic_tags": ["resources", "space", "camp"]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    },
+    {
+      "test_id": "edge_04_multilingual",
+      "description": "Message with multiple languages",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": "Today we learned 'Te quiero mucho' (I love you very much) in Spanish. Your abuela sang 'Duerme, duerme negrito' (Sleep, sleep little one). Stay connected to your heritage.",
+          "metadata": {
+            "event_type": "memory",
+            "topic_tags": ["family", "language", "heritage"]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    },
+    {
+      "test_id": "edge_05_max_metadata",
+      "description": "Message with maximum allowed metadata",
+      "request": {
+        "method": "POST",
+        "endpoint": "/interactions",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{parent_user_token}}"
+        },
+        "body": {
+          "relationship_id": "rel-abc123-parent-child",
+          "to_role_profile_id": "role-child-789",
+          "body_text": "Test message with maximum metadata",
+          "metadata": {
+            "event_type": "milestone",
+            "topic_tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8", "tag9", "tag10"],
+            "must_preserve_points": [
+              "Point 1: Very important detail",
+              "Point 2: Another crucial moment",
+              "Point 3: Specific quote or action",
+              "Point 4: Emotional highlight",
+              "Point 5: Final key takeaway"
+            ],
+            "media_ids": ["media-001", "media-002", "media-003", "media-004", "media-005", "media-006"]
+          }
+        }
+      },
+      "expected_response": {
+        "status": 200,
+        "body": {
+          "interaction_id": "string",
+          "status": "processed",
+          "created_at": "string",
+          "translated_preview": "string"
+        }
+      }
+    }
+  ]
+}

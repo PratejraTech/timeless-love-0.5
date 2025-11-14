@@ -1,0 +1,581 @@
+-----------
+"LAST EDITED": "2025-11-13T12:35:40.302741+00:00"
+-----------------
+{
+  "project": {
+    "name": "RelationshipOS",
+    "version": "0.1.0",
+    "description": "A bidirectional relational translation engine that converts communication between roles into role-appropriate representations while preserving meaning, intent, emotional content, and context",
+    "type": "General-purpose translation engine with domain plugin architecture"
+  },
+  "architecture_principles": {
+    "domain_neutral": "Core engine contains no domain-specific logic. All domain logic lives in plugins.",
+    "role_neutral": "Works with any role definitions. Roles are defined per domain via plugins.",
+    "directional_but_symmetric": "Every translation is explicitly RoleA \u2192 RoleB, but the system handles both directions symmetrically.",
+    "extensible": "New domains added via plugins without modifying core engine code.",
+    "llm_backed_but_strongly_typed": "All LLM output must conform to strict Pydantic schemas. No freeform text output.",
+    "auditable_replayable_explainable": "All executions are traced, can be replayed, and are fully explainable.",
+    "safe": "Multiple safety filters ensure content safety, hallucination detection, and meaning/tone preservation.",
+    "immutable_originals": "MessageOriginal entities are immutable (frozen Pydantic models). Translations are append-only.",
+    "deterministic_execution": "All translation flows run through the same LangGraph spine for deterministic execution.",
+    "context_layered": "Supports relationship-level, role-level, and interaction-level context.",
+    "meaning_preservation_priority": "Meaning preservation and emotional accuracy outweigh stylistic adjustments.",
+    "event_first": "Communication is event-first. Each communicative act is an interaction that spawns structured messages."
+  },
+  "implementation_status": {
+    "phase_1_core_models": "COMPLETE - All 10 core data entities implemented as Pydantic schemas and SQLAlchemy models with full repository layer. Database migrations configured with Alembic.",
+    "phase_2_engine_behavior": "COMPLETE - All 8 engine behavior components fully implemented: ingestion pipeline, classification system, context retrieval, translation pipeline with OpenAI structured output, LangGraph execution spine, tracing system with LangSmith, memory/summarization services, insights/metrics generation, and comprehensive safety system.",
+    "phase_3_canonical_graph": "PLANNED - Need to refactor existing LangGraph implementation to match canonical structure. Current graph has 6 nodes with simple linear flow. Must be refactored to 10 canonical nodes with conditional branching for safety escalations, retries, model switching, and memory updates.",
+    "database": "COMPLETE - PostgreSQL with SQLAlchemy 2.0+. Alembic migrations configured. Initial migration created for all 10 core tables plus junction table (RelationshipRoleProfile).",
+    "domain_plugins": "COMPLETE - Base architecture implemented with DomainPlugin and TranslationEngine abstract classes. Timeless Love domain plugin exists as working example.",
+    "documentation": "COMPLETE - Comprehensive documentation exists: core-models.md, database-schema.md, domain-plugins.md, engine-architecture.md, translation-pipeline.md, context-retrieval.md, safety-system.md, tracing-replay.md",
+    "phase_4_canonical_graph": "COMPLETE - LangGraph refactored to canonical structure with all 10 canonical nodes (ingest_event, classify_domain_and_direction, load_relationship_context, build_translator_input, call_translator_llm, postprocess_and_guardrails, persist_original_and_translation, update_memory_indexes, generate_insights_or_alerts, return_output). Conditional branching implemented for safety escalations, translation retries, and model switching. TranslationState updated with all canonical fields including translation_input_model, translation_output_model, context_bundle, llm_response, translation_result, metrics_updates, safety_results, retry_count, current_model, should_retry, should_escalate. State serialization utilities added (to_json, from_json, inspect).",
+    "phase_5_translation_schema_pattern": "COMPLETE - Universal translation schema pattern implemented with TranslationInputModel and TranslationOutputModel Pydantic schemas. TranslationPromptBuilder created for universal system prompt template with instructions for meaning preservation, tone calibration, emotional accuracy, prohibited transformations, JSON-only output rules, and schema enforcement. TranslationEngine updated with translate_with_universal_schemas() and convert_output_to_message_translation() methods. All graph nodes updated to use universal schemas.",
+    "phase_6_memory_model": "COMPLETE - Memory Model & Semantic Retrieval implemented: ShortTermMemory service for per-relationship history and per-role communication signatures. Enhanced SemanticIndexer with actual vector similarity search (cosine similarity fallback). Enhanced SummarizationService with structured output (RelationshipSummaryOutput). TemporalClusterer for clustering messages by time periods. DerivedMemory service for themes/topics extraction, recurring intentions detection, unresolved issues tracking, and emotional trajectory calculation. MemoryOrchestrator coordinates all memory services and integrates with graph nodes. update_memory_indexes_node updated to use MemoryOrchestrator.",
+    "phase_7_analytics_metrics": "COMPLETE - Analytics, Metrics, and Growth Signals implemented: Enhanced SentimentAnalyzer with sentiment curves and trend detection. Enhanced IntensityAnalyzer with intensity curves and peak detection. StabilityAnalyzer for stability vs volatility metrics. CommunicationBalanceAnalyzer for communication imbalance and turn-taking balance. RepairEscalationAnalyzer for repair-attempt frequency and escalation pattern detection. TopicPatternAnalyzer for topic recurrence and evolution tracking. MetricsGenerator enhanced with all new metric generation methods (sentiment curves, emotional intensity, stability, volatility, imbalance, repair frequency, escalation patterns, topic recurrence). generate_insights_or_alerts_node updated to use enhanced MetricsGenerator.generate_all_metrics(). All metrics are domain-agnostic and computed from universal schemas.",
+    "phase_8_safety_privacy_access_control": "COMPLETE - Safety, Privacy, and Access Control implemented: RoleLeakageDetector for preventing role leakage. CoercionDetector for detecting coercion and psychological risk. GatingService for age and role gating. PolicyPlugin and PolicyEngine for domain-specific policy enforcement (mechanism constant, policies vary by domain). TimelessLoveSafetyPolicy as example implementation. TransformationValidator for unsafe transformation filtering. ComplianceValidator for domain-specific compliance. Enhanced SafetyFilter with all new components integrated. Enhanced AccessController with age/role gating methods. Enhanced postprocess_and_guardrails_node to use all safety checks.",
+    "phase_10_testing_strategy": "COMPLETE - Testing Strategy implemented: Comprehensive test suite with pytest + hypothesis. Schema tests for all Pydantic models. Golden-output tests for translation quality. LLM stub tests for controlled testing. Meaning-preservation tests. Negative tests (guardrails) for safety violations. Graph-level tests for transitions, failure states, retry logic, and contextual correctness. Test infrastructure with conftest.py fixtures and pytest.ini configuration."
+  },
+  "core_data_models": {
+    "count": 10,
+    "entities": [
+      {
+        "name": "Person",
+        "purpose": "Represents a human being, domain-free",
+        "location": "src/models/schemas/person.py, src/models/db/person.py",
+        "key_characteristics": "Can hold many roles across many domains simultaneously. Contains name, email (unique), and domain-free metadata."
+      },
+      {
+        "name": "RoleProfile",
+        "purpose": "A person acting in a specific role within a specific domain",
+        "location": "src/models/schemas/role_profile.py, src/models/db/role_profile.py",
+        "key_characteristics": "Links Person to domain and role name. Contains role-specific metadata in JSONB column. Many-to-many with Relationship via RelationshipRoleProfile."
+      },
+      {
+        "name": "Relationship",
+        "purpose": "Multi-member, multi-role container that governs how context flows",
+        "location": "src/models/schemas/relationship.py, src/models/db/relationship.py",
+        "key_characteristics": "Many-to-many with RoleProfile via RelationshipRoleProfile junction table. Contains domain identifier and relationship metadata."
+      },
+      {
+        "name": "Interaction",
+        "purpose": "Single communication event between roles",
+        "location": "src/models/schemas/interaction.py, src/models/db/interaction.py",
+        "key_characteristics": "Event-first architecture. Each interaction spawns structured messages. Has from_role_profile_id and to_role_profile_id for explicit directionality."
+      },
+      {
+        "name": "MessageOriginal",
+        "purpose": "Immutable canonical communication content",
+        "location": "src/models/schemas/message_original.py, src/models/db/message_original.py",
+        "key_characteristics": "Frozen Pydantic model (frozen=True). Cannot be updated after creation. Append-only pattern. Contains content, content_type, language_code, metadata."
+      },
+      {
+        "name": "MessageTranslation",
+        "purpose": "Generated role-appropriate representation of original message",
+        "location": "src/models/schemas/message_translation.py, src/models/db/message_translation.py",
+        "key_characteristics": "Append-only in practice. Contains translation_metadata with model, version, confidence, meaning_preservation_score, emotion_preservation_score."
+      },
+      {
+        "name": "MediaAsset",
+        "purpose": "Images/audio/video associated with interactions",
+        "location": "src/models/schemas/media_asset.py, src/models/db/media_asset.py",
+        "key_characteristics": "Stored in S3. Contains storage_key, storage_bucket, media_type, mime_type, file_size_bytes, dimensions, duration, metadata."
+      },
+      {
+        "name": "EmbeddingDocument",
+        "purpose": "Semantic index entries for retrieval, summarization, pattern recognition",
+        "location": "src/models/schemas/embedding_document.py, src/models/db/embedding_document.py",
+        "key_characteristics": "Polymorphic references to various source types (message_original, message_translation, etc.). Contains embedding_vector (list[float]), embedding_model, content."
+      },
+      {
+        "name": "RelationshipMetrics",
+        "purpose": "Aggregation layer for relationship health, intensity, and patterns",
+        "location": "src/models/schemas/relationship_metrics.py, src/models/db/relationship_metrics.py",
+        "key_characteristics": "Time-period based metrics with metric_type, metric_value, metric_unit, period_start, period_end. Supports various metric types (communication_frequency, message_count, sentiment_score, etc.)."
+      },
+      {
+        "name": "RelationshipAlert",
+        "purpose": "Structural anomaly or risk indicators derived from communication patterns",
+        "location": "src/models/schemas/relationship_alert.py, src/models/db/relationship_alert.py",
+        "key_characteristics": "Has severity enum (low/medium/high/critical) and status enum (open/acknowledged/resolved/dismissed). Contains alert_type, title, description, detected_at, metadata."
+      }
+    ],
+    "relationships": "Person \u2192 RoleProfile (one-to-many), RoleProfile \u2194 Relationship (many-to-many via RelationshipRoleProfile), Relationship \u2192 Interaction (one-to-many), Interaction \u2192 MessageOriginal (one-to-many), MessageOriginal \u2192 MessageTranslation (one-to-many), Interaction \u2192 MediaAsset (one-to-many), Relationship \u2192 RelationshipMetrics (one-to-many), Relationship \u2192 RelationshipAlert (one-to-many), EmbeddingDocument \u2192 polymorphic source (many-to-one)"
+  },
+  "engine_components": {
+    "ingestion": {
+      "location": "src/engine/ingestion/",
+      "components": [
+        "IngestionService",
+        "TextProcessor",
+        "MediaProcessor",
+        "InputValidator"
+      ],
+      "purpose": "Accepts raw text/media input and stores as immutable MessageOriginal. Handles S3 uploads for media assets.",
+      "status": "Fully implemented",
+      "key_features": "Validates input, processes text (language detection, content type detection), uploads media to S3, creates MessageOriginal records"
+    },
+    "classification": {
+      "location": "src/engine/classification/",
+      "components": [
+        "Classifier",
+        "DomainDetector",
+        "RoleIdentifier",
+        "DirectionDeterminer",
+        "SchemaSelector"
+      ],
+      "purpose": "Detects domain, identifies roles, determines direction (A_TO_B or B_TO_A), selects translation schema",
+      "status": "Fully implemented",
+      "key_features": "Domain detection from relationship or content, role identification from interaction or IDs, direction determination, schema selection via domain plugins"
+    },
+    "context_retrieval": {
+      "location": "src/engine/context/",
+      "components": [
+        "ContextService",
+        "RoleContextRetriever",
+        "HistoricalRetriever",
+        "EmotionalPatternAnalyzer",
+        "RelationshipStateTracker"
+      ],
+      "purpose": "Pulls historical context including role preferences, past communications, emotional patterns, relationship state",
+      "status": "Fully implemented",
+      "key_features": "Role preferences, recent messages, conversation context, sentiment trends, emotional patterns, relationship state tracking"
+    },
+    "translation": {
+      "location": "src/engine/translation/",
+      "components": [
+        "TranslationEngine",
+        "TranslationPromptBuilder",
+        "IntentExtractor",
+        "EmotionExtractor",
+        "KeyPointIdentifier",
+        "LLMClient",
+        "SchemaValidator",
+        "TranslationInputModel",
+        "TranslationOutputModel"
+      ],
+      "purpose": "Core bidirectional translation with OpenAI structured output. Extracts intents, emotions, key points, generates translation, validates against schemas",
+      "status": "Fully implemented",
+      "llm_integration": "Uses OpenAI with structured output (Pydantic models). Model defaults to gpt-4. All LLM calls return structured data.",
+      "key_features": "Intent extraction (explicit/implicit), emotion extraction (sentiment, intensity, triggers), key point identification (factual, emotional, relational, values, action), structured translation generation, schema validation",
+      "universal_schemas": {
+        "TranslationInputModel": "Universal input schema with original_text, author_metadata, target_role_metadata, situational_context, relationship_context, preserved_points, emotional_markers, media_references, domain_context, translation_config",
+        "TranslationOutputModel": "Universal output schema with role_appropriate_interpretation, distilled_meaning, preserved_key_points, emotional_translation, actionable_insights, safety_aligned_tone, summary_and_options, transformation_notes, confidence_score"
+      }
+    },
+    "langgraph": {
+      "location": "src/engine/graph/",
+      "current_implementation": {
+        "nodes": [
+          "ingest_event",
+          "classify_domain_and_direction",
+          "load_relationship_context",
+          "build_translator_input",
+          "call_translator_llm",
+          "postprocess_and_guardrails",
+          "persist_original_and_translation",
+          "update_memory_indexes",
+          "generate_insights_or_alerts",
+          "return_output"
+        ],
+        "edges": "Canonical flow with conditional branching: START \u2192 ingest_event \u2192 classify_domain_and_direction \u2192 load_relationship_context \u2192 build_translator_input \u2192 call_translator_llm \u2192 postprocess_and_guardrails \u2192 [conditional: retry/escalate/continue] \u2192 persist_original_and_translation \u2192 update_memory_indexes \u2192 generate_insights_or_alerts \u2192 return_output \u2192 END",
+        "state_class": "TranslationState in src/engine/graph/state.py",
+        "status": "Fully implemented with canonical structure"
+      },
+      "canonical_requirements": {
+        "required_nodes": [
+          "ingest_event",
+          "classify_domain_and_direction",
+          "load_relationship_context",
+          "build_translator_input",
+          "call_translator_llm",
+          "postprocess_and_guardrails",
+          "persist_original_and_translation",
+          "update_memory_indexes",
+          "generate_insights_or_alerts",
+          "return_output"
+        ],
+        "required_branching": "Conditional edges for safety escalations, translation retries, model switching, memory updates",
+        "required_state_fields": [
+          "interaction",
+          "message_original",
+          "translation_input_model",
+          "translation_output_model",
+          "context_bundle",
+          "llm_response",
+          "translation_result",
+          "metrics_updates"
+        ],
+        "serialization_requirement": "All states must be serializable and inspectable (JSON-compatible)"
+      },
+      "purpose": "Deterministic graph execution spine for all translation flows. Every domain uses the same graph.",
+      "conditional_branching": {
+        "safety_escalations": "postprocess_and_guardrails routes to END if should_escalate is true",
+        "translation_retries": "postprocess_and_guardrails routes back to call_translator_llm if should_retry is true and retry_count < MAX_RETRIES",
+        "model_switching": "call_translator_llm handles model fallback chain automatically",
+        "memory_updates": "update_memory_indexes continues even on failure (non-blocking)"
+      }
+    },
+    "tracing": {
+      "location": "src/engine/tracing/",
+      "components": [
+        "TraceService",
+        "LLMTracer",
+        "ExecutionTracer",
+        "TraceStorage",
+        "ReplayService"
+      ],
+      "purpose": "Structured traces for all LLM events and graph execution. Supports replay and reproducibility",
+      "status": "Fully implemented",
+      "integration": "LangSmith integration for LLM call tracing. Traces stored for replay capability."
+    },
+    "memory": {
+      "location": "src/engine/memory/",
+      "components": [
+        "EmbeddingService",
+        "SemanticIndexer",
+        "SummarizationService",
+        "RelationshipEvolutionTracker"
+      ],
+      "purpose": "Semantic indexing, long-term summarization, relationship evolution tracking",
+      "status": "Fully implemented",
+      "embedding_model": "Uses OpenAI text-embedding-3-small by default",
+      "key_features": "Generates embeddings for messages, indexes for semantic search, summarizes relationship periods, tracks evolution over time"
+    },
+    "insights": {
+      "location": "src/engine/insights/",
+      "components": [
+        "MetricsGenerator",
+        "TrendDetector",
+        "IntensityAnalyzer",
+        "SentimentAnalyzer",
+        "HealthScorer",
+        "AlertGenerator"
+      ],
+      "purpose": "Generate relationship health metrics, detect trends, intensity spikes, sentiment shifts, create alerts",
+      "status": "Fully implemented",
+      "key_features": "Communication frequency metrics, message count metrics, trend detection, intensity analysis, sentiment analysis, health scoring, alert generation"
+    },
+    "safety": {
+      "location": "src/engine/safety/",
+      "components": [
+        "SafetyFilter",
+        "HarmfulContentDetector",
+        "HallucinationDetector",
+        "MeaningPreservationValidator",
+        "ToneValidator",
+        "AccessController"
+      ],
+      "purpose": "Content safety, hallucination detection, meaning/tone preservation validation, access control",
+      "status": "Fully implemented",
+      "validation_thresholds": "Meaning preservation \u2265 0.7, Tone preservation \u2265 0.6",
+      "key_features": "Harmful content detection, hallucination detection, meaning preservation scoring, tone preservation scoring, access control enforcement"
+    },
+    "memory_services": {
+      "short_term_memory": "ShortTermMemory service with get_relationship_history(), get_recent_interactions(), get_conversation_context(), get_role_communication_signature(), extract_role_style(), analyze_role_patterns()",
+      "long_term_memory": {
+        "semantic_indexer": "Enhanced with search_similar_messages() (cosine similarity), index_relationship_messages(), update_embeddings()",
+        "summarization_service": "Enhanced with RelationshipSummaryOutput structured output, get_relationship_summary(), update_relationship_summary()",
+        "temporal_clusterer": "TemporalClusterer with cluster_by_time_periods(), identify_cluster_themes(), get_cluster_timeline()"
+      },
+      "derived_memory": "DerivedMemory service with extract_themes(), extract_topics(), detect_recurring_intentions(), track_intention_frequency(), get_unresolved_intentions(), identify_issues(), track_issue_status(), get_active_issues(), detect_issue_patterns(), calculate_emotional_trajectory(), detect_emotional_shifts(), get_emotional_timeline()",
+      "memory_orchestrator": "MemoryOrchestrator coordinates all memory services: update_memory(), retrieve_context(), personalize_translation(), detect_anomalies()"
+    },
+    "analytics_metrics": {
+      "sentiment_analysis": "SentimentAnalyzer with calculate_sentiment_curve(), get_sentiment_trend(), detect_sentiment_shifts()",
+      "intensity_analysis": "IntensityAnalyzer with calculate_intensity_curve(), get_intensity_peaks(), analyze_intensity()",
+      "stability_analysis": "StabilityAnalyzer with calculate_stability_score(), measure_volatility(), detect_volatility_peaks()",
+      "communication_balance": "CommunicationBalanceAnalyzer with calculate_communication_imbalance(), analyze_message_distribution(), detect_response_patterns(), calculate_turn_taking_balance()",
+      "repair_escalation": "RepairEscalationAnalyzer with detect_repair_attempts(), calculate_repair_frequency(), track_repair_effectiveness(), detect_escalations(), analyze_escalation_triggers(), track_escalation_resolution()",
+      "topic_patterns": "TopicPatternAnalyzer with extract_topics(), calculate_topic_recurrence(), track_topic_evolution(), identify_hot_topics()",
+      "metrics_generator": "MetricsGenerator with generate_all_metrics() and methods for all metric types: sentiment_curve, emotional_intensity, stability_score, volatility_index, communication_imbalance, repair_attempt_frequency, escalation_pattern, topic_recurrence"
+    },
+    "safety_components": {
+      "role_leakage_prevention": "RoleLeakageDetector with detect_role_leakage(), check_context_leakage(), validate_role_isolation()",
+      "coercion_detection": "CoercionDetector with detect_coercion(), detect_psychological_risk(), analyze_power_dynamics()",
+      "age_role_gating": "GatingService with check_age_gating(), check_role_gating(), validate_content_appropriateness()",
+      "policy_framework": {
+        "policy_plugin": "PolicyPlugin abstract base class for domain-specific policies",
+        "policy_engine": "PolicyEngine for policy enforcement (mechanism constant, policies vary by domain)",
+        "example": "TimelessLoveSafetyPolicy implements PolicyPlugin for parent-child domain"
+      },
+      "transformation_validation": "TransformationValidator with validate_transformation(), detect_unsafe_transformations()",
+      "compliance_framework": "ComplianceValidator with check_compliance(), validate_audit_trail(), check_data_retention()",
+      "enhanced_safety_filter": "SafetyFilter integrated with all new components: role leakage, coercion, gating, policy enforcement, transformation validation"
+    }
+  },
+  "domain_plugin_architecture": {
+    "base_classes": {
+      "location": "src/domains/base.py",
+      "classes": [
+        "DomainPlugin",
+        "TranslationEngine"
+      ],
+      "purpose": "Abstract base classes for domain-specific plugins and translation engines",
+      "key_methods": {
+        "DomainPlugin": [
+          "domain_name (property)",
+          "validate_role_profile()",
+          "get_translation_context()",
+          "enrich_role_metadata()",
+          "enrich_relationship_metadata()"
+        ],
+        "TranslationEngine": [
+          "translate()",
+          "preserve_meaning()",
+          "preserve_emotion()"
+        ]
+      }
+    },
+    "current_domains": {
+      "timeless_love": {
+        "location": "src/domains/timeless_love/plugin.py",
+        "class": "TimelessLoveDomainPlugin",
+        "description": "Example domain plugin for romantic relationships. Validates role profiles, provides translation context.",
+        "valid_roles": [
+          "partner",
+          "lover",
+          "soulmate",
+          "companion",
+          "beloved",
+          "sweetheart"
+        ],
+        "context_provided": "Relationship type, communication style, emotional depth, relationship duration/stage/intimacy level, message sentiment/intensity/category"
+      }
+    },
+    "integration": "Domain plugins are registered in a dictionary and used by Classifier and TranslationEngine. They provide domain-specific context via get_translation_context() method. No core engine code needs modification to add new domains."
+  },
+  "data_access_layer": {
+    "pattern": "Repository pattern",
+    "base_repository": "src/repositories/base.py - BaseRepository with common CRUD operations (get, get_all, create, update, delete)",
+    "repositories": "One repository per entity: PersonRepository, RoleProfileRepository, RelationshipRepository, InteractionRepository, MessageOriginalRepository, MessageTranslationRepository, MediaAssetRepository, EmbeddingDocumentRepository, RelationshipMetricsRepository, RelationshipAlertRepository",
+    "characteristics": "Type-safe, uses Pydantic schemas for input/output. All repositories extend BaseRepository. Methods like create_from_schema() and update_from_schema() for schema-based operations."
+  },
+  "database": {
+    "type": "PostgreSQL",
+    "orm": "SQLAlchemy 2.0+",
+    "migrations": "Alembic",
+    "migration_location": "alembic/versions/",
+    "initial_migration": "c73561dab50f_initial_migration_create_all_core_tables.py",
+    "configuration": "src/db/config.py - Uses environment variables (DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, DB_POOL_SIZE, DB_MAX_OVERFLOW, DB_ECHO)",
+    "session_management": "src/db/session.py - Provides get_db() generator for dependency injection, SessionLocal factory, engine management"
+  },
+  "external_integrations": {
+    "openai": {
+      "purpose": "LLM for translation and embeddings",
+      "models_used": [
+        "gpt-4 (default for translation)",
+        "text-embedding-3-small (default for embeddings)"
+      ],
+      "configuration": "OPENAI_API_KEY environment variable",
+      "structured_output": "Uses OpenAI structured output feature (beta.chat.completions.parse) with Pydantic models. All LLM calls return structured data, never freeform text.",
+      "integration_points": "LLMClient in src/engine/translation/llm_client.py, EmbeddingService in src/engine/memory/embedding_service.py"
+    },
+    "aws_s3": {
+      "purpose": "Media asset storage",
+      "configuration": "AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION, S3_BUCKET_NAME environment variables",
+      "integration": "boto3 client in MediaProcessor (src/engine/ingestion/media_processor.py)",
+      "storage_pattern": "Files stored with path: interactions/{interaction_id}/{timestamp}/{file_id}{extension}"
+    },
+    "langsmith": {
+      "purpose": "LLM call tracing and observability",
+      "configuration": "LANGSMITH_API_KEY environment variable (optional)",
+      "integration": "LLMTracer in src/engine/tracing/llm_tracer.py",
+      "status": "Integrated but gracefully handles missing API key"
+    }
+  },
+  "current_langgraph_state": {
+    "state_schema": {
+      "location": "src/engine/graph/state.py",
+      "class": "TranslationState",
+      "current_fields": [
+        "interaction_id",
+        "message_original_id",
+        "from_role_id",
+        "to_role_id",
+        "relationship_id",
+        "domain",
+        "from_role",
+        "to_role",
+        "direction",
+        "schema_config",
+        "context",
+        "context_bundle",
+        "translation_input_model",
+        "translation_output_model",
+        "llm_response",
+        "message_original",
+        "translation",
+        "translation_result",
+        "interaction",
+        "relationship",
+        "metrics_updates",
+        "safety_results",
+        "should_retry",
+        "should_escalate",
+        "retry_count",
+        "current_model",
+        "error",
+        "error_step",
+        "execution_id",
+        "step_history"
+      ],
+      "missing_canonical_fields": [],
+      "serialization_status": "Fully serializable with to_json() method handling UUIDs, datetimes, and Pydantic models. from_json() classmethod for reconstruction. inspect() method for debugging."
+    },
+    "current_nodes": {
+      "ingest_event": "Handles raw input ingestion using IngestionService. Loads MessageOriginal if message_original_id provided.",
+      "classify_domain_and_direction": "Detects domain, identifies roles, determines direction, selects schema. Uses Classifier service.",
+      "load_relationship_context": "Loads comprehensive relationship context including role preferences, conversation history, emotional patterns, relationship state. Uses ContextService.",
+      "build_translator_input": "Builds TranslationInputModel from message_original, context_bundle, role metadata, and domain context.",
+      "call_translator_llm": "Calls LLM with TranslationInputModel using TranslationPromptBuilder. Handles model fallback chain. Stores TranslationOutputModel.",
+      "postprocess_and_guardrails": "Combines validation with SafetyFilter. Runs safety checks (harmful content, hallucinations, meaning/tone preservation). Sets should_retry and should_escalate flags. Creates temporary MessageTranslation for validation.",
+      "persist_original_and_translation": "Persists MessageOriginal (if from ingestion) and MessageTranslation from translation_result. Uses repositories.",
+      "update_memory_indexes": "Updates semantic indexes using SemanticIndexer. Non-blocking, errors logged but don't stop execution.",
+      "generate_insights_or_alerts": "Optional node that generates relationship metrics and alerts using MetricsGenerator and AlertGenerator.",
+      "return_output": "Finalizes translation_result and prepares final output structure."
+    },
+    "current_edges": {
+      "flow": "START \u2192 ingest_event \u2192 classify_domain_and_direction \u2192 load_relationship_context \u2192 build_translator_input \u2192 call_translator_llm \u2192 postprocess_and_guardrails \u2192 [conditional] \u2192 persist_original_and_translation \u2192 update_memory_indexes \u2192 generate_insights_or_alerts \u2192 return_output \u2192 END",
+      "branching": "Conditional edge from postprocess_and_guardrails: routes to call_translator_llm (retry), END (escalate), or persist_original_and_translation (continue). Model switching handled within call_translator_llm node."
+    },
+    "graph_class": {
+      "location": "src/engine/graph/translation_graph.py",
+      "class": "TranslationGraph",
+      "initialization": "Requires db Session, domain_plugins dict, and optional model string (defaults to 'gpt-4')",
+      "execution": "execute() method takes message_original_id and optional role/relationship IDs, returns final TranslationState"
+    }
+  },
+  "next_phase_requirements": {
+    "phase_3_canonical_graph": {
+      "description": "Refactor LangGraph to match canonical structure with 10 specific nodes, conditional branching, and complete state schema",
+      "required_changes": [
+        "Update TranslationState to include all canonical fields: translation_input_model (Pydantic model for LLM input), translation_output_model (Pydantic model for LLM output), context_bundle (structured context object), llm_response (raw LLM response), translation_result (rename from translation), metrics_updates (list of metric updates)",
+        "Rename/refactor nodes to match canonical names: ingest_event (handle actual ingestion), classify_domain_and_direction (current classification_node), load_relationship_context (current context_retrieval_node), build_translator_input (new - build structured input), call_translator_llm (new - separate LLM call from translation engine), postprocess_and_guardrails (combine validation with safety), persist_original_and_translation (actual persistence), update_memory_indexes (memory updates), generate_insights_or_alerts (optional insights), return_output (finalize)",
+        "Implement conditional edges using LangGraph routing functions for: safety escalations (if safety fails \u2192 retry with different model or escalate), translation retries (if quality below threshold \u2192 retry with adjusted parameters), model switching (if model fails \u2192 switch to fallback model), memory updates (if memory update fails \u2192 continue without blocking)",
+        "Ensure all state fields are JSON-serializable: convert Pydantic models to dicts, UUIDs to strings, datetimes to ISO strings",
+        "Add state serialization utilities: to_json() method, from_json() classmethod, inspect() method for debugging",
+        "Add state inspection utilities: method to view state at any point, validation for state completeness"
+      ],
+      "key_constraints": "All states must be serializable and inspectable. Graph must remain deterministic. Backward compatibility with existing services should be maintained. The graph is the canonical execution path - every domain uses the same graph structure."
+    }
+  },
+  "important_notes": {
+    "project_structure": "Actual implementation uses src/ structure (src/models/, src/engine/, src/domains/) rather than core/relationship_os/ and verticals/ mentioned in cursor rules. This is acceptable - architecture principles are maintained.",
+    "domain_specific_prompts": "src/parent2child_prompt.py, src/child2parent_prompt.py, src/system_prompt.py are domain-specific (timeless_love) but located in root src/. These should ideally be moved to src/domains/timeless_love/prompts/ but current structure is functional.",
+    "immutability": "MessageOriginal is the only immutable entity (frozen Pydantic model). All other entities can be updated. Translations are append-only in practice (new records, never updates).",
+    "type_safety": "All IDs are UUIDs. All timestamps are timezone-aware. All schemas use Pydantic v2 with strict validation. All LLM output uses structured Pydantic models.",
+    "extensibility": "Domain-specific fields stored in *_metadata JSONB columns, allowing domains to extend without schema changes. Domain plugins provide all domain-specific logic.",
+    "testing": "No test files currently. Testing infrastructure should be added in future phases.",
+    "api_layer": "No FastAPI application layer yet. Engine is ready for API integration. All components are service-based and can be called directly.",
+    "frontend": "No frontend implementation yet. Backend is ready for Next.js integration.",
+    "error_handling": "Errors are stored in state (error, error_step fields). Graph execution continues but marks errors. No exception-based error handling in graph nodes.",
+    "tracing_integration": "Tracing is integrated but not automatically called in graph nodes. Should be added to each node for full observability.",
+    "memory_indexing": "Semantic indexing is implemented but vector similarity search requires pgvector or external vector DB. Current implementation has placeholder for search functionality."
+  },
+  "dependencies": {
+    "core": [
+      "pydantic>=2.12.4",
+      "sqlalchemy>=2.0.0",
+      "alembic>=1.13.0",
+      "psycopg2-binary>=2.9.9"
+    ],
+    "llm": [
+      "langchain>=1.0.5",
+      "langgraph>=1.0.3",
+      "langsmith>=0.1.0",
+      "openai>=1.12.0"
+    ],
+    "storage": [
+      "boto3>=1.34.0"
+    ],
+    "utilities": [
+      "python-dotenv>=1.2.1"
+    ],
+    "python_version": ">=3.13"
+  },
+  "documentation": {
+    "location": "docs/",
+    "files": [
+      "core-models.md - Complete documentation of all 10 core entities with relationships and usage patterns",
+      "database-schema.md - Database schema reference with table structures, indexes, and migration guide",
+      "domain-plugins.md - Domain plugin architecture guide with examples",
+      "engine-architecture.md - Engine architecture overview with all 9 component systems",
+      "translation-pipeline.md - Translation pipeline details with stages and structured output",
+      "context-retrieval.md - Context retrieval system with layered context",
+      "safety-system.md - Safety mechanisms and validation thresholds",
+      "tracing-replay.md - Tracing and replay guide with LangSmith integration"
+    ],
+    "quality": "Comprehensive documentation exists for all major components. All docs are in markdown format with clear structure."
+  },
+  "file_structure_summary": {
+    "models": "src/models/ - Pydantic schemas (schemas/) and SQLAlchemy models (db/) for all 10 core entities",
+    "repositories": "src/repositories/ - Data access layer with repository pattern, one repo per entity",
+    "domains": "src/domains/ - Domain plugin architecture (base.py) and implementations (timeless_love/)",
+    "engine": "src/engine/ - All engine behavior components organized by function: ingestion/, classification/, context/, translation/, graph/, tracing/, memory/, insights/, safety/",
+    "db": "src/db/ - Database configuration (config.py) and session management (session.py)",
+    "docs": "docs/ - Comprehensive documentation for all components",
+    "alembic": "alembic/ - Database migrations with initial migration for all tables"
+  },
+  "integration_patterns": {
+    "service_to_repository": "All engine services use repositories for data access. Services are stateless, repositories handle database sessions.",
+    "graph_to_services": "Graph nodes call engine services (IngestionService, Classifier, ContextService, TranslationEngine, etc.). Services are injected via node factory functions.",
+    "domain_plugin_integration": "Domain plugins are passed to Classifier and TranslationEngine. They provide domain-specific context and validation.",
+    "tracing_integration": "Tracing services can be called from any component but are not automatically integrated into graph nodes yet.",
+    "safety_integration": "SafetyFilter integrated into postprocess_and_guardrails node. Validates translations before persistence."
+  },
+  "known_limitations": {
+    "vector_search": "Semantic search requires pgvector extension or external vector DB. Current implementation has placeholder.",
+    "language_detection": "TextProcessor uses basic heuristic for language detection. Should use proper library (langdetect) in production.",
+    "sentiment_analysis": "Emotional pattern analysis uses message metadata. Full sentiment analysis would require additional LLM calls or ML models.",
+    "trace_storage": "TraceStorage has placeholder implementation. Full implementation would require traces table or external storage.",
+    "replay_functionality": "ReplayService has basic structure but full replay would require storing complete state snapshots.",
+    "conditional_branching": "Conditional edges fully implemented for safety escalations, translation retries, and model switching.",
+    "testing": "Test infrastructure created. Full test execution requires pytest + hypothesis installation. Some tests use mocks and stubs for LLM calls."
+  },
+  "translation_schema_pattern": {
+    "location": "src/engine/translation/schemas.py",
+    "input_schema": "TranslationInputModel - Universal Pydantic model for all translation input",
+    "output_schema": "TranslationOutputModel - Universal Pydantic model for all translation output",
+    "prompt_builder": {
+      "location": "src/engine/translation/prompt_builder.py",
+      "class": "TranslationPromptBuilder",
+      "methods": [
+        "build_system_prompt()",
+        "build_user_prompt(translation_input)"
+      ],
+      "features": [
+        "Instructions for meaning preservation",
+        "Instructions for tone calibration",
+        "Instructions for emotional accuracy",
+        "Prohibited transformations list",
+        "JSON-only output rules",
+        "Schema enforcement rules",
+        "Domain-specific additions via plugins"
+      ]
+    },
+    "integration": {
+      "translation_engine": "TranslationEngine has translate_with_universal_schemas() and convert_output_to_message_translation() methods",
+      "graph_nodes": "build_translator_input_node creates TranslationInputModel, call_translator_llm_node uses TranslationOutputModel"
+    }
+  },
+  "testing": {
+    "framework": "pytest + hypothesis for property-based testing",
+    "test_structure": {
+      "unit_tests": "tests/unit/ - Schema tests, meaning preservation tests, safety guardrails, LLM stubs",
+      "integration_tests": "tests/integration/ - Graph transitions, golden outputs"
+    },
+    "test_types": {
+      "schema_tests": "test_schemas.py - Validation of all Pydantic models including TranslationInputModel and TranslationOutputModel",
+      "golden_output_tests": "test_golden_outputs.py - Translation quality against expected outputs",
+      "llm_stub_tests": "test_llm_stubs.py - Controlled testing with mocked LLM clients",
+      "meaning_preservation_tests": "test_meaning_preservation.py - Meaning preservation validation",
+      "negative_tests": "test_safety_guardrails.py - Safety violations (harmful content, hallucinations, role leakage, coercion, unsafe transformations)",
+      "graph_level_tests": "test_graph_transitions.py - Expected transitions, failure states, retry logic, contextual correctness"
+    },
+    "test_infrastructure": {
+      "fixtures": "conftest.py with db_session, sample_person, sample_role_profile, sample_relationship, sample_interaction, sample_message_original, sample_message_translation",
+      "configuration": "pytest.ini with test paths, markers, and coverage settings"
+    }
+  }
+}

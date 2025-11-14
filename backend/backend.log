@@ -1,0 +1,533 @@
+INFO:     Will watch for changes in these directories: ['/Users/nullzero/repos-0x0/timeless-love-merge/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [68555] using StatReload
+Starting Timeless Love API server...
+INFO:     Started server process [68557]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:src.api.routes.interactions:Submitting interaction for user dev-user-123
+INFO:     127.0.0.1:49700 - "POST /api/v1/interactions HTTP/1.1" 200 OK
+INFO:src.api.routes.timeline:Fetching timeline for relationship 550e8400-e29b-41d4-a716-446655440001, user dev-user-123
+INFO:     127.0.0.1:49736 - "GET /api/v1/timeline?relationship_id=550e8400-e29b-41d4-a716-446655440001 HTTP/1.1" 200 OK
+INFO:src.api.routes.memories:Searching memories for relationship 550e8400-e29b-41d4-a716-446655440001, user dev-user-123
+INFO:     127.0.0.1:49762 - "GET /api/v1/memories/similar?relationship_id=550e8400-e29b-41d4-a716-446655440001&query_text=love HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50116 - "GET /api/v1/v1/timeline?relationship_id=test HTTP/1.1" 404 Not Found
+INFO:src.api.routes.timeline:Fetching timeline for relationship test, user dev-user-123
+INFO:     127.0.0.1:50131 - "GET /api/v1/timeline?relationship_id=test HTTP/1.1" 200 OK
+INFO:src.api.routes.interactions:Submitting interaction for user dev-user-123
+INFO:     127.0.0.1:50138 - "POST /api/v1/interactions HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'src/models/db/base.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [68557]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 3, in <module>
+    from .base import Base
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/base.py", line 11, in <module>
+    class BaseModel(Base):
+    ...<17 lines>...
+        )
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/base.py", line 16, in BaseModel
+    id = Column(PostgresUUID(as_uuid=True), primary_key=True, default=uuid4, nullable=False)
+                ^^^^^^^^^^^^
+NameError: name 'PostgresUUID' is not defined
+WARNING:  StatReload detected changes in 'src/models/db/base.py'. Reloading...
+INFO:     Started server process [70501]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/models/db/interaction.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70501]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 7, in <module>
+    from .interaction import Interaction
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/interaction.py", line 9, in <module>
+    class Interaction(BaseModel):
+    ...<47 lines>...
+            return f"<Interaction(id={self.id}, relationship_id={self.relationship_id}, type={self.interaction_type})>"
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/interaction.py", line 15, in Interaction
+    UUID(as_uuid=True),
+    ^^^^
+NameError: name 'UUID' is not defined
+WARNING:  StatReload detected changes in 'src/models/db/interaction.py'. Reloading...
+INFO:     Started server process [70520]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/models/db/person.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70520]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 4, in <module>
+    from .person import Person
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/person.py", line 9, in <module>
+    class Person(BaseModel):
+    ...<13 lines>...
+            return f"<Person(id={self.id}, name={self.name})>"
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/person.py", line 16, in Person
+    extra_metadata = Column("metadata", JSONB, nullable=False, server_default="{}")
+                                        ^^^^^
+NameError: name 'JSONB' is not defined
+WARNING:  StatReload detected changes in 'src/models/db/person.py'. Reloading...
+INFO:     Started server process [70546]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/models/db/person.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70546]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 5, in <module>
+    from .role_profile import RoleProfile
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/role_profile.py", line 4, in <module>
+    from sqlalchemy.dialects.postgresql import Text, UUID
+ImportError: cannot import name 'Text' from 'sqlalchemy.dialects.postgresql' (/Users/nullzero/repos-0x0/timeless-love-merge/backend/.venv/lib/python3.13/site-packages/sqlalchemy/dialects/postgresql/__init__.py). Did you mean: 'text'?
+WARNING:  StatReload detected changes in 'src/models/db/person.py'. Reloading...
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 5, in <module>
+    from .role_profile import RoleProfile
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/role_profile.py", line 4, in <module>
+    from sqlalchemy.dialects.postgresql import Text, UUID
+ImportError: cannot import name 'Text' from 'sqlalchemy.dialects.postgresql' (/Users/nullzero/repos-0x0/timeless-love-merge/backend/.venv/lib/python3.13/site-packages/sqlalchemy/dialects/postgresql/__init__.py). Did you mean: 'text'?
+WARNING:  StatReload detected changes in 'src/models/db/person.py'. Reloading...
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 5, in <module>
+    from .role_profile import RoleProfile
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/role_profile.py", line 9, in <module>
+    class RoleProfile(BaseModel):
+    ...<34 lines>...
+            return f"<RoleProfile(id={self.id}, person_id={self.person_id}, domain={self.domain}, role_name={self.role_name})>"
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/role_profile.py", line 17, in RoleProfile
+    role_metadata = Column(Text, nullable=False, server_default="{}")
+                           ^^^^
+NameError: name 'Text' is not defined. Did you mean: 'next'?
+WARNING:  StatReload detected changes in 'src/models/db/embedding_document.py'. Reloading...
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 5, in <module>
+    from .role_profile import RoleProfile
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/role_profile.py", line 9, in <module>
+    class RoleProfile(BaseModel):
+    ...<34 lines>...
+            return f"<RoleProfile(id={self.id}, person_id={self.person_id}, domain={self.domain}, role_name={self.role_name})>"
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/role_profile.py", line 17, in RoleProfile
+    role_metadata = Column(Text, nullable=False, server_default="{}")
+                           ^^^^
+NameError: name 'Text' is not defined. Did you mean: 'next'?
+WARNING:  StatReload detected changes in 'src/models/db/embedding_document.py'. Reloading...
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 5, in <module>
+    from .role_profile import RoleProfile
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/role_profile.py", line 9, in <module>
+    class RoleProfile(BaseModel):
+    ...<34 lines>...
+            return f"<RoleProfile(id={self.id}, person_id={self.person_id}, domain={self.domain}, role_name={self.role_name})>"
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/role_profile.py", line 17, in RoleProfile
+    role_metadata = Column(Text, nullable=False, server_default="{}")
+                           ^^^^
+NameError: name 'Text' is not defined. Did you mean: 'next'?
+WARNING:  StatReload detected changes in 'src/models/db/role_profile.py'. Reloading...
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 6, in <module>
+    from .relationship import Relationship, RelationshipRoleProfile
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/relationship.py", line 9, in <module>
+    class Relationship(BaseModel):
+    ...<20 lines>...
+            return f"<Relationship(id={self.id}, domain={self.domain}, name={self.name})>"
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/relationship.py", line 16, in Relationship
+    relationship_metadata = Column(Text, nullable=False, server_default="{}")
+                                   ^^^^
+NameError: name 'Text' is not defined. Did you mean: 'next'?
+WARNING:  StatReload detected changes in 'src/models/db/relationship.py'. Reloading...
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 10, in <module>
+    from .media_asset import MediaAsset
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/media_asset.py", line 9, in <module>
+    class MediaAsset(BaseModel):
+    ...<31 lines>...
+            return f"<MediaAsset(id={self.id}, interaction_id={self.interaction_id}, media_type={self.media_type})>"
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/media_asset.py", line 28, in MediaAsset
+    extra_metadata = Column("metadata", Text, nullable=False, server_default="{}")
+                                        ^^^^
+NameError: name 'Text' is not defined. Did you mean: 'next'?
+WARNING:  StatReload detected changes in 'src/models/db/relationship_metrics.py'. Reloading...
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=5, pipe_handle=7)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nullzero/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/main.py", line 4, in <module>
+    from src.api.main import app
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/main.py", line 9, in <module>
+    from .routes import interactions, timeline, memories
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/timeline.py", line 19, in <module>
+    from ...repositories import MessageTranslationRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/__init__.py", line 3, in <module>
+    from .person_repository import PersonRepository
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/repositories/person_repository.py", line 8, in <module>
+    from ..models.db import Person as PersonDB
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/__init__.py", line 10, in <module>
+    from .media_asset import MediaAsset
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/media_asset.py", line 9, in <module>
+    class MediaAsset(BaseModel):
+    ...<31 lines>...
+            return f"<MediaAsset(id={self.id}, interaction_id={self.interaction_id}, media_type={self.media_type})>"
+  File "/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/models/db/media_asset.py", line 28, in MediaAsset
+    extra_metadata = Column("metadata", Text, nullable=False, server_default="{}")
+                                        ^^^^
+NameError: name 'Text' is not defined. Did you mean: 'next'?
+WARNING:  StatReload detected changes in 'src/models/db/media_asset.py'. Reloading...
+INFO:     Started server process [70815]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/api/routes/interactions.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70815]
+INFO:     Started server process [70903]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/api/routes/interactions.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70903]
+INFO:     Started server process [70925]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/api/routes/timeline.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70925]
+INFO:     Started server process [70989]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/api/routes/timeline.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70989]
+INFO:     Started server process [71006]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:59992 - "POST /interactions HTTP/1.1" 404 Not Found
+INFO:src.api.routes.interactions:Submitting interaction for user dev-user-123
+/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/interactions.py:49: SAWarning: relationship 'MessageTranslation.embedding_documents' will copy column messages_translation.id to column embedding_documents.source_id, which conflicts with relationship(s): 'MessageOriginal.embedding_documents' (copies messages_original.id to embedding_documents.source_id). If this is not the intention, consider if these relationships should be linked with back_populates, or if viewonly=True should be applied to one or more if they are read-only. For the less common case that foreign key constraints are partially overlapping, the orm.foreign() annotation can be used to isolate the columns that should be written towards.   To silence this warning, add the parameter 'overlaps="embedding_documents"' to the 'MessageTranslation.embedding_documents' relationship. (Background on this warning at: https://sqlalche.me/e/20/qzyx) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+  interaction = Interaction(
+ERROR:src.api.routes.interactions:Error submitting interaction: (sqlite3.ProgrammingError) Error binding parameter 5: type 'dict' is not supported
+[SQL: INSERT INTO interactions (relationship_id, from_role_profile_id, to_role_profile_id, interaction_type, interaction_metadata, id) VALUES (?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('test-relationship-123', '550e8400-e29b-41d4-a716-446655440000', 'test-role-456', 'message', {}, 'ee0f2c66-eb7a-4756-9509-26c8ad290bf3')]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+INFO:     127.0.0.1:60025 - "POST /api/v1/interactions HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'src/api/routes/interactions.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [71006]
+INFO:     Started server process [71116]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/api/routes/interactions.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [71116]
+INFO:     Started server process [71134]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:src.api.routes.interactions:Submitting interaction for user dev-user-123
+/Users/nullzero/repos-0x0/timeless-love-merge/backend/src/api/routes/interactions.py:50: SAWarning: relationship 'MessageTranslation.embedding_documents' will copy column messages_translation.id to column embedding_documents.source_id, which conflicts with relationship(s): 'MessageOriginal.embedding_documents' (copies messages_original.id to embedding_documents.source_id). If this is not the intention, consider if these relationships should be linked with back_populates, or if viewonly=True should be applied to one or more if they are read-only. For the less common case that foreign key constraints are partially overlapping, the orm.foreign() annotation can be used to isolate the columns that should be written towards.   To silence this warning, add the parameter 'overlaps="embedding_documents"' to the 'MessageTranslation.embedding_documents' relationship. (Background on this warning at: https://sqlalche.me/e/20/qzyx) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+  interaction = Interaction(
+ERROR:src.api.routes.interactions:Translation pipeline failed: OpenAI API key must be provided via parameter or OPENAI_API_KEY env var
+INFO:     127.0.0.1:60079 - "POST /api/v1/interactions HTTP/1.1" 200 OK
+INFO:src.api.routes.timeline:Fetching timeline for relationship test-relationship-123, user dev-user-123
+INFO:     127.0.0.1:60083 - "GET /api/v1/timeline?relationship_id=test-relationship-123 HTTP/1.1" 200 OK
